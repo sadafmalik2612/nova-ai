@@ -1,0 +1,5 @@
+.env
+*.zip
+Groq_API.txt
+__pycache__/
+.vercel/
