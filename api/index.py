@@ -47,12 +47,12 @@ def to_text(content) -> str:
     return ""
 
 
-@app.get("/api/health")
+@app.get("/{path:path}")
 def health():
     return {"ok": True, "key_configured": bool(os.getenv("GROQ_API_KEY"))}
 
 
-@app.post("/api/chat")
+@app.post("/{path:path}")
 def chat(req: ChatRequest):
     if not os.getenv("GROQ_API_KEY"):
         return JSONResponse(
